@@ -2,8 +2,6 @@
 
 Reliable Indoor Climate Telemetry.
 
-![Tempest dashboard screenshot](docs/dashboard.png)
-
 Tempest is a full-stack indoor climate monitoring project that connects a physical temperature/humidity sensor to a backend API, PostgreSQL database, and web dashboard. The system reads live room conditions from a DHT11 sensor, moves those readings through a small software pipeline, stores them, and displays them in a browser.
 
 ## Project Goal
