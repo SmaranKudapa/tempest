@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 
 DEFAULT_BACKEND_URL = "http://127.0.0.1:8000/readings"
 DEFAULT_BAUD_RATE = 9600
+DEFAULT_SOURCE = "arduino-uno-dht11"
 
 
 @dataclass(frozen=True)
@@ -41,12 +42,17 @@ def parse_sensor_line(line: str) -> SensorReading | None:
         return None
 
 
-def post_reading(reading: SensorReading, backend_url: str, timeout_seconds: float) -> int:
+def post_reading(
+    reading: SensorReading,
+    backend_url: str,
+    timeout_seconds: float,
+    source: str = DEFAULT_SOURCE,
+) -> int:
     payload = json.dumps(
         {
             "temp_c": reading.temp_c,
             "humidity": reading.humidity,
-            "source": "arduino-uno-dht11",
+            "source": source,
         }
     ).encode("utf-8")
 
@@ -66,6 +72,7 @@ def forward_lines(
     backend_url: str,
     timeout_seconds: float,
     retry_delay_seconds: float,
+    source: str = DEFAULT_SOURCE,
 ) -> None:
     for raw_line in input_stream:
         line = raw_line.strip()
@@ -79,12 +86,13 @@ def forward_lines(
 
         while True:
             try:
-                status = post_reading(reading, backend_url, timeout_seconds)
+                status = post_reading(reading, backend_url, timeout_seconds, source)
                 print(
                     "sent: "
                     f"temp_c={reading.temp_c:.1f},"
                     f"humidity={reading.humidity:.1f},"
-                    f"status={status}"
+                    f"status={status}",
+                    flush=True,
                 )
                 break
             except URLError as error:
@@ -112,6 +120,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--port", help="Arduino serial port, for example COM3 on Windows.")
     parser.add_argument("--baud-rate", type=int, default=DEFAULT_BAUD_RATE)
     parser.add_argument("--backend-url", default=DEFAULT_BACKEND_URL)
+    parser.add_argument("--source", default=DEFAULT_SOURCE, help="Name stored with each reading.")
     parser.add_argument("--timeout-seconds", type=float, default=5.0)
     parser.add_argument("--retry-delay-seconds", type=float, default=2.0)
     parser.add_argument(
@@ -131,6 +140,7 @@ def main() -> None:
             args.backend_url,
             args.timeout_seconds,
             args.retry_delay_seconds,
+            args.source,
         )
         return
 
@@ -143,6 +153,7 @@ def main() -> None:
             args.backend_url,
             args.timeout_seconds,
             args.retry_delay_seconds,
+            args.source,
         )
 
 

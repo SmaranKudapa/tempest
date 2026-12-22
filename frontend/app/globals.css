@@ -203,6 +203,7 @@ h2 {
 .content-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+  align-items: start;
   gap: 16px;
 }
 
@@ -313,6 +314,199 @@ h2 {
   font-weight: 700;
 }
 
+.xray {
+  margin-bottom: 16px;
+}
+
+.source-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.source-picker select {
+  min-height: 36px;
+  max-width: 220px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.rates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.rate p,
+.rate span {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.rate p {
+  font-weight: 700;
+}
+
+.rate strong {
+  display: block;
+  margin: 6px 0;
+  font-size: 2.35rem;
+  line-height: 1.1;
+}
+
+.rate strong small {
+  font-size: 1rem;
+}
+
+.rate strong.unknown {
+  font-size: 1.35rem;
+}
+
+.chart-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+
+.chart-caption h3 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.fit-key {
+  background: repeating-linear-gradient(90deg, var(--ink) 0 5px, transparent 5px 8px);
+}
+
+.water-chart {
+  position: relative;
+  height: 250px;
+}
+
+.water-chart svg {
+  display: block;
+  touch-action: pan-y;
+}
+
+.tick {
+  fill: var(--muted);
+  font-size: 12px;
+}
+
+.event-band {
+  fill: var(--ink);
+  opacity: 0.06;
+}
+
+.event-dot {
+  fill: var(--ink);
+}
+
+.event-number {
+  fill: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.water-line,
+.fit-line {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.water-line {
+  stroke: var(--humidity);
+  stroke-width: 2;
+}
+
+.fit-line {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+.crosshair {
+  stroke: var(--muted);
+}
+
+.hover-dot {
+  fill: var(--humidity);
+  stroke: var(--panel);
+  stroke-width: 2;
+}
+
+.chart-tip {
+  position: absolute;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.event-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px 20px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-list li {
+  display: flex;
+  gap: 10px;
+}
+
+.event-list b {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.75rem;
+  line-height: 20px;
+  text-align: center;
+}
+
+.event-list strong,
+.event-list span {
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.event-list span,
+.xray-note,
+.xray-empty {
+  color: var(--muted);
+}
+
+.xray-note,
+.xray-empty {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.xray-note {
+  margin-top: 16px;
+}
+
 @media (max-width: 820px) {
   .dashboard-shell {
     width: min(100% - 24px, 680px);
@@ -326,6 +520,7 @@ h2 {
   }
 
   .summary-band,
+  .rates,
   .content-grid {
     grid-template-columns: 1fr;
   }

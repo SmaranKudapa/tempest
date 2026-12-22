@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime, timezone
 
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
@@ -7,6 +8,7 @@ from sqlalchemy.orm import sessionmaker
 
 from backend.app.database import Base, get_db
 from backend.app.main import app
+from tools.seed_demo import demo_rows
 
 
 class BackendApiTests(unittest.TestCase):
@@ -62,6 +64,35 @@ class BackendApiTests(unittest.TestCase):
         response = self.client.get("/readings/latest")
 
         self.assertEqual(response.status_code, 404)
+
+    def test_accepts_past_timestamp_and_returns_utc(self) -> None:
+        payload = {"temp_c": 20, "humidity": 40, "recorded_at": "2026-01-01T07:00:00-05:00"}
+
+        body = self.client.post("/readings", json=payload).json()
+
+        self.assertEqual(datetime.fromisoformat(body["recorded_at"]).hour, 12)
+
+    def test_rejects_timestamp_without_time_zone(self) -> None:
+        payload = {"temp_c": 20, "humidity": 40, "recorded_at": "2026-01-01T07:00:00"}
+
+        self.assertEqual(self.client.post("/readings", json=payload).status_code, 422)
+
+    def test_room_report_is_empty_without_readings(self) -> None:
+        body = self.client.get("/room").json()
+
+        self.assertEqual((body["samples"], body["events"], body["closed"]), ([], [], None))
+
+    def test_room_report_measures_the_demo_room(self) -> None:
+        for row in demo_rows(datetime.now(timezone.utc)):
+            self.client.post("/readings", json=row)
+        self.client.post("/readings", json={"temp_c": 20, "humidity": 40, "source": "new"})
+
+        body = self.client.get("/room").json()
+
+        self.assertEqual(body["source"], "simulated-room")
+        self.assertEqual(body["sources"], ["simulated-room", "new"])
+        self.assertLess(0.8, body["closed"]["high"])
+        self.assertTrue(body["airing"]["low"] < 7 < body["airing"]["high"])
 
 
 if __name__ == "__main__":

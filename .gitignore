@@ -32,11 +32,13 @@ node_modules/
 dist/
 build/
 coverage/
+*.tsbuildinfo
 
 # PlatformIO and embedded build output
 .pio/
 *.elf
 *.hex
+!emulator/tempest_sensor_node.hex
 *.bin
 *.map
 

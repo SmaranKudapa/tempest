@@ -8,6 +8,7 @@ import {
   formatReadingTime,
   placeholderReadings,
 } from "../lib/readings";
+import RoomXray from "./RoomXray";
 
 type DashboardMode = "loading" | "live" | "placeholder";
 type TemperatureUnit = "C" | "F";
@@ -69,7 +70,7 @@ function useDashboardReadings(): DashboardState {
         setState({
           readings: normalizeReadings(readings),
           mode: "live",
-          message: "Live readings are being served from PostgreSQL.",
+          message: "Live readings are being served from the database.",
           lastCheckedAt: checkedAt,
         });
       } catch {
@@ -243,7 +244,7 @@ export default function Dashboard() {
         <div className="metric-card">
           <p>Room state</p>
           <strong>{comfort}</strong>
-          <span>{formatReadingTime(latest.recorded_at)}</span>
+          <span suppressHydrationWarning>{formatReadingTime(latest.recorded_at)}</span>
         </div>
       </section>
 
@@ -251,6 +252,8 @@ export default function Dashboard() {
         <span>{message}</span>
         <strong>{lastCheckedAt ? `Checked ${formatReadingTime(lastCheckedAt.toISOString())}` : "Checking now"}</strong>
       </div>
+
+      <RoomXray unit={unit} />
 
       <div className="content-grid">
         <HistoryChart readings={readings} unit={unit} />
@@ -266,7 +269,7 @@ export default function Dashboard() {
             {readings.slice(0, 8).map((reading) => (
               <div className="reading-row" key={reading.id}>
                 <div>
-                  <strong>{formatReadingTime(reading.recorded_at)}</strong>
+                  <strong suppressHydrationWarning>{formatReadingTime(reading.recorded_at)}</strong>
                   <span>{reading.source}</span>
                 </div>
                 <p>{formatTemperature(reading.temp_c, unit)}</p>

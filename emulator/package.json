@@ -1,0 +1,15 @@
+{
+  "name": "tempest-emulator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Runs the real Tempest firmware on an emulated Arduino Uno with a DHT11 and a 16x2 LCD.",
+  "scripts": {
+    "start": "node run.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@wokwi/elements": "1.9.2",
+    "avr8js": "0.21.1"
+  }
+}
